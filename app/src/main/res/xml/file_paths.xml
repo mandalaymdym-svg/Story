@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <files-path
-        name="story_projects_media"
-        path="story_projects/" />
+        name="aistorystudio_projects"
+        path="AIStoryStudio/" />
+    <cache-path
+        name="aistorystudio_cache"
+        path="." />
 </paths>

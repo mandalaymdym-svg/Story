@@ -1,6 +1,6 @@
 {
-  "name": "AI Story Maker",
-  "description": "မြန်မာဘာသာ စာကြောင်းတိုမှ AI ပုံပြင်နှင့် ဇာတ်ဝင်ခန်း ဖန်တီးပေးသည့် Android Application",
+  "name": "AI Story Studio",
+  "description": "AI Story Studio — Premium Native Android Film & Burmese Story Production Studio",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

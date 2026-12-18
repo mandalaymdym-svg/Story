@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/story_maker_icon_fg_1797530282121"
+        android:drawable="@drawable/studio_launcher_fg_1797561430507"
         android:gravity="center" />
 </layer-list>

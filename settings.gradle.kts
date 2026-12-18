@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "AI Story Maker"
+rootProject.name = "AI Story Studio"
 
 include(":app")

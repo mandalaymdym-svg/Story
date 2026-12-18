@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <exclude domain="sharedpref" path="ai_story_maker_encrypted_keys.xml" />
+    <exclude domain="sharedpref" path="studio_encrypted_secrets.xml" />
 </full-backup-content>
