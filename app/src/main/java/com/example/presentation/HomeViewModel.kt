@@ -12,6 +12,7 @@ import com.example.domain.GenerateStoryUseCase
 import com.example.domain.StoryGenerationRequest
 import com.example.domain.StoryLanguage
 import com.example.domain.StoryProject
+import com.example.utils.SecuritySanitizer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -173,10 +174,10 @@ class HomeViewModel(
                     request = request,
                     forceProvider = providerOverride,
                     onStreamingProgress = { streamed ->
-                        val hint = if (streamed.contains("scenes")) {
-                            "ဇာတ်ဝင်ခန်း (Scene Breakdown) များ ခွဲခြမ်းစိတ်ဖြာနေပါသည်..."
-                        } else {
-                            "ပုံပြင်ဇာတ်လမ်း စာသားများ ရေးဖွဲ့နေပါသည်..."
+                        val hint = when {
+                            streamed.contains("Groq") || streamed.contains("Gemini") || streamed.contains("Backup") -> streamed
+                            streamed.contains("scenes") -> "ဇာတ်ဝင်ခန်း (Scene Breakdown) များ ခွဲခြမ်းစိတ်ဖြာနေပါသည်..."
+                            else -> "ပုံပြင်ဇာတ်လမ်း စာသားများ ရေးဖွဲ့နေပါသည်..."
                         }
                         _uiState.update { state ->
                             if (state.generationState is GenerationUiState.Loading) {
@@ -222,10 +223,12 @@ class HomeViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                val safeMsg = SecuritySanitizer.sanitizeErrorMessage(e.localizedMessage)
+                    .ifBlank { "ပုံပြင်ဖန်တီးမှု မအောင်မြင်ပါ။" }
                 _uiState.update {
                     it.copy(
                         generationState = GenerationUiState.Error(
-                            messageMy = e.localizedMessage ?: "ပုံပြင်ဖန်တီးမှု မအောင်မြင်ပါ။",
+                            messageMy = safeMsg,
                             canTryDemo = true
                         )
                     )

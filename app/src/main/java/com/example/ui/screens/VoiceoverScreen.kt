@@ -183,7 +183,7 @@ fun VoiceoverScreen(
                             )
                         }
                         SkyPrimaryButton(
-                            text = "ဗီဒီယို Render ရန် အဆင်သင့်ဖြစ်မှုကြည့်မည်",
+                            text = "9:16 MP4 ဗီဒီယို Render ထုတ်မည်",
                             enabled = project.allVoicesGenerated && !uiState.isBatchGenerating,
                             onClick = onContinueToRoadmap,
                             testTag = "continue_roadmap_button",

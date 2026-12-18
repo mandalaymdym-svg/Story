@@ -7,6 +7,7 @@ import com.example.domain.StoryProject
 import com.example.domain.StoryScene
 import com.example.network.PollinationsImageApi
 import com.example.utils.ProjectMediaStorage
+import com.example.utils.SecuritySanitizer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -127,9 +128,11 @@ class PollinationsImageProvider(
                 messageMy = "အင်တာနက်ချိတ်ဆက်မှု မရရှိပါ။ လိုင်းစစ်ဆေးပြီး Retry သို့မဟုတ် Manual Upload ကို သုံးပါ။"
             )
         } catch (e: Exception) {
-            Log.e(TAG, "Unexpected image generation error", e)
+            val safeError = SecuritySanitizer.sanitizeErrorMessage(e.localizedMessage)
+                .ifBlank { "Unknown" }
+            Log.e(TAG, "Unexpected image generation error: $safeError")
             ImageGenerationResult.Error(
-                messageMy = "ပုံထုတ်လုပ်ရာတွင် အမှားဖြစ်ပွားပါသည် (${e.localizedMessage ?: "Unknown"})။"
+                messageMy = "ပုံထုတ်လုပ်ရာတွင် အမှားဖြစ်ပွားပါသည် ($safeError)။"
             )
         }
     }

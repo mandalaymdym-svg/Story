@@ -385,7 +385,7 @@ fun HomeScreen(
 
             if (settings.selectedProvider == AiProviderType.LOCAL_DEMO) {
                 Text(
-                    text = "မှတ်ချက် - လက်ရှိတွင် Demo Mode (စမ်းသပ်မုဒ်) ကို ရွေးချယ်ထားပါသည်။ AI အစစ်အမှန်ဖြင့် သုံးရန် Settings တွင် Gemini Free ကို ပြောင်းနိုင်ပါသည်။",
+                    text = "မှတ်ချက် - လက်ရှိတွင် Demo Mode (စမ်းသပ်မုဒ်) ကို ရွေးချယ်ထားပါသည်။ AI အစစ်အမှန်ဖြင့် သုံးရန် Settings တွင် Groq သို့မဟုတ် Gemini Free ကို ပြောင်းနိုင်ပါသည်။",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

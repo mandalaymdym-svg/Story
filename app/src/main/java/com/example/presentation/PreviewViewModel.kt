@@ -11,6 +11,7 @@ import com.example.domain.ProjectStatus
 import com.example.domain.StoryGenerationRequest
 import com.example.domain.StoryProject
 import com.example.domain.StoryScene
+import com.example.utils.SecuritySanitizer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -125,10 +126,12 @@ class PreviewViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                val safeMsg = SecuritySanitizer.sanitizeErrorMessage(e.localizedMessage)
+                    .ifBlank { "ပြန်လည်ဖန်တီးမှု မအောင်မြင်ပါ။" }
                 _actionState.update {
                     it.copy(
                         isRegenerating = false,
-                        errorMessage = e.localizedMessage ?: "ပြန်လည်ဖန်တီးမှု မအောင်မြင်ပါ။"
+                        errorMessage = safeMsg
                     )
                 }
             }

@@ -41,6 +41,7 @@ import com.example.presentation.HomeViewModel
 import com.example.presentation.ImageGalleryViewModel
 import com.example.presentation.PreviewViewModel
 import com.example.presentation.SettingsViewModel
+import com.example.presentation.VideoExportViewModel
 import com.example.presentation.VoiceoverViewModel
 import com.example.ui.screens.AiProviderSettingsScreen
 import com.example.ui.screens.HistoryScreen
@@ -420,17 +421,20 @@ fun AppNavigation(container: AppContainer) {
                 arguments = listOf(navArgument("projectId") { type = NavType.LongType })
             ) { entry ->
                 val projectId = entry.arguments?.getLong("projectId") ?: 0L
-                val previewViewModel: PreviewViewModel = viewModel(
-                    factory = PreviewViewModel.Factory(
+                val exportViewModel: VideoExportViewModel = viewModel(
+                    factory = VideoExportViewModel.Factory(
                         projectId = projectId,
+                        appContext = container.appContext,
                         projectRepository = container.storyProjectRepository,
-                        generateStoryUseCase = container.generateStoryUseCase
+                        videoRenderer = container.storyVideoRenderer
                     )
                 )
-                val project by previewViewModel.project.collectAsStateWithLifecycle()
+                val project by exportViewModel.project.collectAsStateWithLifecycle()
+                val exportUiState by exportViewModel.uiState.collectAsStateWithLifecycle()
 
                 NextStageRoadmapScreen(
                     project = project,
+                    uiState = exportUiState,
                     onBackToPreview = { navController.popBackStack() },
                     onBackToHome = {
                         navController.navigate(Routes.HOME) {
@@ -439,7 +443,12 @@ fun AppNavigation(container: AppContainer) {
                             }
                             launchSingleTop = true
                         }
-                    }
+                    },
+                    onToggleSubtitles = exportViewModel::setIncludeSubtitles,
+                    onStartRender = exportViewModel::startVideoRender,
+                    onCancelRender = exportViewModel::cancelVideoRender,
+                    onExportVideoToUri = exportViewModel::exportVideoToUri,
+                    onClearMessages = exportViewModel::clearMessages
                 )
             }
         }

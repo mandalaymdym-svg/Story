@@ -28,6 +28,21 @@ object ProjectMediaStorage {
         }
     }
 
+    fun exportDir(context: Context, projectId: Long): File {
+        return File(projectRootDir(context, projectId), "export").apply {
+            if (!exists()) mkdirs()
+        }
+    }
+
+    fun createExportVideoFile(context: Context, projectId: Long): File {
+        return File(exportDir(context, projectId), "story_video_${projectId}.mp4")
+    }
+
+    fun findExistingExportVideo(context: Context, projectId: Long): File? {
+        val file = createExportVideoFile(context, projectId)
+        return file.takeIf { it.exists() && it.length() > 1024L }
+    }
+
     fun createSceneImageFile(context: Context, projectId: Long, sceneNumber: Int, extension: String = "png"): File {
         val safeName = String.format(Locale.US, "scene_%02d.%s", sceneNumber, extension)
         return File(imagesDir(context, projectId), safeName)
@@ -125,10 +140,20 @@ object ProjectMediaStorage {
         }
     }
 
+    fun measureVideoDurationMs(videoFile: File): Long = measureAudioDurationMs(videoFile)
+
     fun formatDurationMs(durationMs: Long): String {
         if (durationMs <= 0L) return "0.0 စက္ကန့်"
         val totalSeconds = durationMs / 1000.0
         return String.format(Locale.US, "%.1f စက္ကန့်", totalSeconds)
+    }
+
+    fun formatFileSize(bytes: Long): String {
+        if (bytes < 1024L) return "$bytes B"
+        val kb = bytes / 1024.0
+        if (kb < 1024.0) return String.format(Locale.US, "%.1f KB", kb)
+        val mb = kb / 1024.0
+        return String.format(Locale.US, "%.2f MB", mb)
     }
 
     fun deleteProjectMedia(context: Context, projectId: Long) {

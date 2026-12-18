@@ -116,6 +116,10 @@ class AppContainer(context: Context) {
         )
     }
 
+    val storyVideoRenderer: com.example.video.StoryVideoRenderer by lazy {
+        com.example.video.StoryVideoRenderer(context = appContext)
+    }
+
     companion object {
         @Volatile
         private var INSTANCE: AppContainer? = null
