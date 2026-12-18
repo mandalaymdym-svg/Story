@@ -35,7 +35,7 @@ data class GroqChatCompletionRequest(
     val model: String,
     val messages: List<GroqMessagePayload>,
     val temperature: Double = 0.65,
-    @Json(name = "max_tokens") val maxTokens: Int = 4096,
+    @Json(name = "max_completion_tokens") val maxTokens: Int = 6144,
     @Json(name = "response_format") val responseFormat: GroqResponseFormat? = GroqResponseFormat()
 )
 

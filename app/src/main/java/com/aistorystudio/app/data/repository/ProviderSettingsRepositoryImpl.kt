@@ -45,7 +45,9 @@ class ProviderSettingsRepositoryImpl(
                 val masked = if (hasSecret) SecuritySanitizer.maskSecret(rawSecret) else ""
                 val entity = byName[providerId.storageKey]
                 if (entity != null) {
-                    entity.toDomain(providerId, masked, hasSecret)
+                    val domainCfg = entity.toDomain(providerId, masked, hasSecret)
+                    val normalizedModel = SupportedModelsConfig.normalizeLegacyModelId(providerId, domainCfg.selectedModel)
+                    domainCfg.copy(selectedModel = normalizedModel)
                 } else {
                     ProviderConfig(
                         providerId = providerId,

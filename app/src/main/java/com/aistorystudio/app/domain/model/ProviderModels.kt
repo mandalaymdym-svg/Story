@@ -120,22 +120,22 @@ object SupportedModelsConfig {
 
     val groqModels: List<ModelOption> = listOf(
         ModelOption(
-            id = "llama-3.3-70b-versatile",
-            displayName = "Llama 3.3 70B Versatile (Recommended)",
+            id = "openai/gpt-oss-120b",
+            displayName = "GPT-OSS 120B (Recommended)",
             isFreeTierEligible = true,
-            noteMy = "မြန်မာဇာတ်ညွှန်းနှင့် JSON ဖွဲ့စည်းပုံ အကောင်းဆုံး"
+            noteMy = "Groq လက်ရှိအသုံးပြုနိုင်သော မြန်မာဇာတ်ညွှန်းနှင့် JSON အကောင်းဆုံး Model"
         ),
         ModelOption(
-            id = "llama-3.1-8b-instant",
-            displayName = "Llama 3.1 8B Instant",
+            id = "openai/gpt-oss-20b",
+            displayName = "GPT-OSS 20B (Fast)",
             isFreeTierEligible = true,
-            noteMy = "အမြန်ဆုံး စမ်းသပ်ထုတ်လုပ်ရန်"
+            noteMy = "အမြန်ဆုံး စမ်းသပ်ထုတ်လုပ်ရန် (llama-3.1-8b အစားထိုး)"
         ),
         ModelOption(
             id = "meta-llama/llama-4-scout-17b-16e-instruct",
             displayName = "Llama 4 Scout 17B Instruct",
             isFreeTierEligible = true,
-            noteMy = "Groq Preview Free Tier Model"
+            noteMy = "Groq Alternative Chat Model"
         )
     )
 
@@ -187,13 +187,28 @@ object SupportedModelsConfig {
     fun defaultModelFor(providerId: AiProviderId): String =
         modelsFor(providerId).first().id
 
+    fun normalizeLegacyModelId(providerId: AiProviderId, modelId: String): String {
+        val trimmed = modelId.trim()
+        if (trimmed.isBlank()) return defaultModelFor(providerId)
+        return if (providerId == AiProviderId.GROQ) {
+            when (trimmed) {
+                "llama-3.3-70b-versatile" -> "openai/gpt-oss-120b"
+                "llama-3.1-8b-instant" -> "openai/gpt-oss-20b"
+                else -> trimmed
+            }
+        } else {
+            trimmed
+        }
+    }
+
     fun isAllowedUnderFreeOnlyMode(
         providerId: AiProviderId,
         modelId: String,
         freeOnlyMode: Boolean
     ): Boolean {
         if (!freeOnlyMode) return true
-        return modelsFor(providerId).any { it.id == modelId && it.isFreeTierEligible }
+        val normalized = normalizeLegacyModelId(providerId, modelId)
+        return modelsFor(providerId).any { it.id == normalized && it.isFreeTierEligible }
     }
 }
 

@@ -75,14 +75,12 @@ val StudioTypography = Typography(
         fontFamily = MyanmarBodyFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
-        lineHeight = 18.sp,
-        color = StudioColors.PrimaryText
+        lineHeight = 18.sp
     ),
     labelSmall = TextStyle(
         fontFamily = MyanmarBodyFont,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
-        lineHeight = 15.sp,
-        color = StudioColors.SecondaryText
+        lineHeight = 16.sp
     )
 )

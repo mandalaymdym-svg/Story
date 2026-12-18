@@ -280,15 +280,20 @@ private fun ProviderCredentialCard(
     }
 
     StudioCard {
-        Row(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(config.providerId.displayName, style = MaterialTheme.typography.titleMedium)
-                Text(config.providerId.subtitleMy, style = MaterialTheme.typography.bodyMedium)
-            }
+            Text(
+                text = config.providerId.displayName,
+                style = MaterialTheme.typography.titleMedium,
+                color = StudioColors.PrimaryText
+            )
+            Text(
+                text = config.providerId.subtitleMy,
+                style = MaterialTheme.typography.bodyMedium,
+                color = StudioColors.SecondaryText
+            )
             StatusBadge(text = config.connectionStatus.displayLabelMy, color = badgeColor)
         }
 

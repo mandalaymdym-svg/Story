@@ -70,9 +70,8 @@ jobs:
           retention-days: 30
 
   build-release-apk:
-    name: Build Signed Release APK (Requires Secrets)
+    name: Build Release APK
     needs: build-apk
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     permissions:
@@ -92,20 +91,19 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets detected; building Play-ready signed Release APK."
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Release signing secrets not configured; skipping signed Release APK."
+            echo "Release signing secrets not set; building test-signed Release APK (for testing only, not for Play Store)."
           fi
 
       - name: Set up JDK 21
-        if: steps.check_secrets.outputs.ready == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Android SDK & accept licenses
-        if: steps.check_secrets.outputs.ready == 'true'
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
@@ -119,11 +117,9 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-36.1"
 
       - name: Grant execute permission for gradlew
-        if: steps.check_secrets.outputs.ready == 'true'
         run: chmod +x gradlew
 
       - name: Setup Gradle
-        if: steps.check_secrets.outputs.ready == 'true'
         uses: gradle/actions/setup-gradle@v4
 
       - name: Decode release keystore into temporary runner path
@@ -133,7 +129,7 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > "${RUNNER_TEMP}/release.keystore"
 
-      - name: Build & Sign Release APK
+      - name: Build & Sign Release APK (Production Secrets)
         if: steps.check_secrets.outputs.ready == 'true'
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -146,7 +142,37 @@ jobs:
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
-      - name: Upload Release APK Artifact
+      - name: Prepare test keystore (when release secrets are absent)
+        if: steps.check_secrets.outputs.ready == 'false'
+        run: |
+          if [ -s debug.keystore.base64 ]; then
+            tr -d '\r\n' < debug.keystore.base64 | base64 --decode > "${RUNNER_TEMP}/test-release.keystore"
+          else
+            keytool -genkeypair -v -keystore "${RUNNER_TEMP}/test-release.keystore" \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Build Test-Signed Release APK
+        if: steps.check_secrets.outputs.ready == 'false'
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="${RUNNER_TEMP}/test-release.keystore" \
+            -Pandroid.injected.signing.store.password="android" \
+            -Pandroid.injected.signing.key.alias="androiddebugkey" \
+            -Pandroid.injected.signing.key.password="android"
+          {
+            echo "### Release APK Notice"
+            echo "This artifact (\`ai-story-studio-release-apk-test-signed\`) is signed with the repository debug keystore for **device testing only** (not for Google Play Store upload)."
+            echo ""
+            echo "To produce a Play-ready signed Release APK, add GitHub Secrets: \`KEYSTORE_BASE64\`, \`STORE_PASSWORD\`, \`KEY_PASSWORD\`, and \`KEY_ALIAS\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify Release APK output
+        run: ls -lh app/build/outputs/apk/release/*.apk
+
+      - name: Upload Signed Release APK Artifact
         if: steps.check_secrets.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -154,7 +180,16 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           retention-days: 30
 
-      - name: Clean up temporary keystore
-        if: always() && steps.check_secrets.outputs.ready == 'true'
-        run: rm -f "${RUNNER_TEMP}/release.keystore"
+      - name: Upload Test-Signed Release APK Artifact
+        if: steps.check_secrets.outputs.ready == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-story-studio-release-apk-test-signed
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 30
+
+      - name: Clean up temporary keystores
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/release.keystore" "${RUNNER_TEMP}/test-release.keystore"
+
 

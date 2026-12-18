@@ -102,7 +102,14 @@ fun StudioGoldButton(
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (enabled && !loading) StudioColors.Obsidian else StudioColors.SecondaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -131,7 +138,13 @@ fun StudioOutlinedButton(
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (enabled) StudioColors.PrimaryGold else StudioColors.SecondaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -167,6 +180,7 @@ fun StudioTopBar(
     actions: @Composable () -> Unit = {}
 ) {
     TopAppBar(
+        expandedHeight = 76.dp,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = StudioColors.Obsidian,
             titleContentColor = StudioColors.PrimaryText
@@ -183,7 +197,7 @@ fun StudioTopBar(
             }
         },
         title = {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleLarge,
@@ -267,26 +281,30 @@ fun StudioBannerMessage(
         border = BorderStroke(1.dp, accent.copy(alpha = 0.5f)),
         shape = RoundedCornerShape(12.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
                 text = messageMy,
                 style = MaterialTheme.typography.bodyMedium,
-                color = StudioColors.PrimaryText,
-                modifier = Modifier.weight(1f)
+                color = StudioColors.PrimaryText
             )
             if (onDismiss != null) {
-                OutlinedButton(
-                    onClick = onDismiss,
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                    modifier = Modifier.padding(start = 8.dp).height(48.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
                 ) {
-                    Text("ပိတ်", style = MaterialTheme.typography.labelSmall, color = accent)
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        border = BorderStroke(1.dp, accent.copy(alpha = 0.6f)),
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                        modifier = Modifier.height(48.dp)
+                    ) {
+                        Text("ပိတ်", style = MaterialTheme.typography.labelSmall, color = accent)
+                    }
                 }
             }
         }
