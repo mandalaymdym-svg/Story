@@ -12,7 +12,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.workmanager.koin.workManagerFactory
+import org.koin.androidx.workmanager.factory.KoinWorkerFactory
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 
@@ -23,6 +23,7 @@ class AIStoryStudioApp : Application(), Configuration.Provider {
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
             .setMinimumLoggingLevel(android.util.Log.INFO)
+            .setWorkerFactory(KoinWorkerFactory())
             .build()
 
     override fun onCreate() {
@@ -30,7 +31,6 @@ class AIStoryStudioApp : Application(), Configuration.Provider {
         if (GlobalContext.getOrNull() == null) {
             startKoin {
                 androidContext(this@AIStoryStudioApp)
-                workManagerFactory()
                 modules(allStudioModules)
             }
         }
