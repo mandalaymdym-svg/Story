@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">AI Story Maker</string>
+    <string name="home_app_title">AI ပုံပြင်ဖန်တီးစက်</string>
+    <string name="home_app_subtitle">သင့်စိတ်ကူးကို ပုံပြင်ဗီဒီယိုအဖြစ် ပြောင်းလဲလိုက်ပါ။</string>
+    <string name="story_input_label">ပုံပြင်စိတ်ကူး (Story Idea)</string>
+    <string name="story_input_hint">ဥပမာ - ကြွက်သေတစ်ကောင်ကို အရင်းပြုပြီး ချမ်းသာသွားတဲ့ ဆင်းရဲသားကောင်လေး</string>
+    <string name="use_example_idea">နမူနာစိတ်ကူး ထည့်မည်</string>
+    <string name="start_creating">စတင်ဖန်တီးမည်</string>
+    <string name="duration_label">ဗီဒီယို ကြာချိန်</string>
+    <string name="language_label">ဘာသာစကား</string>
+    <string name="nav_home">ပင်မ</string>
+    <string name="nav_history">မှတ်တမ်း</string>
+    <string name="nav_settings">ဆက်တင်</string>
+    <string name="preview_title">ပုံပြင်အကြိုကြည့်ရှုရန်</string>
+    <string name="edit_story">ပုံပြင်ပြင်ဆင်ရန်</string>
+    <string name="regenerate_story">အသစ်ပြန်ဖန်တီးရန်</string>
+    <string name="continue_image_gen">ပုံထုတ်လုပ်ခြင်းသို့ ဆက်သွားရန်</string>
+    <string name="history_title">ဖန်တီးထားသော ပုံပြင်များ</string>
+    <string name="settings_title">ဆက်တင်များ</string>
+    <string name="image_gallery_title">ဇာတ်ဝင်ခန်း ပုံများဖန်တီးရန်</string>
+    <string name="voiceover_title">မြန်မာ Voiceover အသံသွင်းရန်</string>
+    <string name="continue_voiceover">အသံသွင်းခြင်း (Voiceover) သို့ ဆက်သွားမည်</string>
+</resources>

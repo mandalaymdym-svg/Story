@@ -1,0 +1,6 @@
+{
+  "name": "AI Story Maker",
+  "description": "မြန်မာဘာသာ စာကြောင်းတိုမှ AI ပုံပြင်နှင့် ဇာတ်ဝင်ခန်း ဖန်တီးပေးသည့် Android Application",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
