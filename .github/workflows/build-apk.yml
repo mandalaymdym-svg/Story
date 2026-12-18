@@ -17,11 +17,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Set up Android SDK & accept licenses
         run: |
@@ -97,12 +97,12 @@ jobs:
             echo "Release signing secrets not configured; skipping signed Release APK."
           fi
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         if: steps.check_secrets.outputs.ready == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Set up Android SDK & accept licenses
         if: steps.check_secrets.outputs.ready == 'true'
