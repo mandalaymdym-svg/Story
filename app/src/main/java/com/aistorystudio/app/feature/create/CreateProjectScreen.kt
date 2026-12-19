@@ -14,12 +14,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,11 +34,16 @@ import com.aistorystudio.app.core.designsystem.StudioColors
 import com.aistorystudio.app.core.designsystem.StudioGoldButton
 import com.aistorystudio.app.core.designsystem.StudioOutlinedButton
 import com.aistorystudio.app.core.designsystem.StudioTopBar
-import com.aistorystudio.app.domain.model.AiProviderId
-import com.aistorystudio.app.domain.model.StoryLanguage
 import com.aistorystudio.app.domain.model.StoryStyle
-import com.aistorystudio.app.domain.model.StoryTone
 import org.koin.androidx.compose.koinViewModel
+
+private val QUICK_JATAKA_TOPICS = listOf(
+    "မဟောသဓာဇာတ်",
+    "သုဝဏ္ဏသာမဇာတ်",
+    "ဝေဿန္တရာဇာတ်",
+    "မိဂဇာတ်",
+    "စန္ဒကိန္နရီဇာတ်"
+)
 
 @Composable
 fun CreateProjectScreen(
@@ -59,8 +64,8 @@ fun CreateProjectScreen(
         containerColor = StudioColors.Obsidian,
         topBar = {
             StudioTopBar(
-                title = "ပရောဂျက်အသစ် ဖန်တီးမည်",
-                subtitle = "Step 1: Story Idea → Step 2: AI Story Generation"
+                title = "ဇာတ်တော်အသစ် ဖန်တီးမည်",
+                subtitle = "ဇာတ်နာမည်ရေးရုံဖြင့် Script • ပုံကြမ်း • အသံ ထုတ်ပေးမည်"
             )
         }
     ) { padding ->
@@ -94,43 +99,62 @@ fun CreateProjectScreen(
             }
 
             item {
-                StudioCard {
-                    OutlinedTextField(
-                        value = state.title,
-                        onValueChange = viewModel::onTitleChange,
-                        label = { Text("ပုံပြင်ခေါင်းစဉ် (မထည့်လည်းရပါ)") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().testTag("create_title_input")
+                StudioCard(borderColor = StudioColors.GoldSubtleBorder) {
+                    Text(
+                        "ဇာတ်တော်နာမည် သို့မဟုတ် အကြောင်းအရာ *",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = StudioColors.PrimaryGold
+                    )
+                    Text(
+                        "ငါးရာ့ငါးဆယ် နိပါတ်တော်ထဲမှ ဇာတ်နာမည် သို့မဟုတ် အဓိကအကြောင်းအရာကို ရေးထည့်ပါ။ AI က အတိုချုပ် Script နှင့် သင်ခန်းစာပါ ဇာတ်ဝင်ခန်းများ ခွဲထုတ်ပေးပါမည်။",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = StudioColors.SecondaryText
                     )
                     OutlinedTextField(
                         value = state.storyIdea,
                         onValueChange = viewModel::onIdeaChange,
-                        label = { Text("ပုံပြင်စိတ်ကူး (Story Idea) *") },
-                        placeholder = { Text("ဥပမာ — ပုဂံမြေက မီးအိမ်ဟောင်းတစ်လုံးကို ရှာဖွေရင်း...") },
-                        minLines = 4,
-                        maxLines = 8,
-                        modifier = Modifier.fillMaxWidth().testTag("create_idea_input")
+                        label = { Text("ဇာတ်တော်နာမည် / အကြောင်းအရာ") },
+                        placeholder = { Text("ဥပမာ — မဟောသဓာဇာတ်၊ သို့မဟုတ် မိဘကို လုပ်ကျွေးပြုစုသော သားလိမ္မာ...") },
+                        minLines = 3,
+                        maxLines = 6,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("create_idea_input")
+                    )
+                    Text(
+                        "အမြန်ရွေးချယ်ရန်",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = StudioColors.SecondaryText
+                    )
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        QUICK_JATAKA_TOPICS.forEach { topic ->
+                            SuggestionChip(
+                                onClick = {
+                                    viewModel.onTitleChange(topic)
+                                    viewModel.onIdeaChange("$topic ကို လေးစားစွာ အတိုချုပ် ပုံပြင်သဖွယ် ပြောပြပြီး အဆုံးတွင် တရားသင်ခန်းစာ ထည့်သွင်းပေးပါ။")
+                                },
+                                label = { Text(topic) }
+                            )
+                        }
+                    }
+                    OutlinedTextField(
+                        value = state.title,
+                        onValueChange = viewModel::onTitleChange,
+                        label = { Text("ခေါင်းစဉ် (မထည့်လည်း AI က အလိုအလျောက်ပေးမည်)") },
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("create_title_input")
                     )
                 }
             }
 
             item {
                 StudioCard {
-                    Text("ဘာသာစကား", style = MaterialTheme.typography.titleMedium)
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        StoryLanguage.entries.forEach { lang ->
-                            FilterChip(
-                                selected = state.language == lang,
-                                onClick = { viewModel.onLanguageSelect(lang) },
-                                label = { Text(lang.displayLabelMy) }
-                            )
-                        }
-                    }
-
-                    Text("ကြာချိန် (စက္ကန့်)", style = MaterialTheme.typography.titleMedium)
+                    Text("ဗီဒီယို ကြာချိန်", style = MaterialTheme.typography.titleMedium)
                     Row(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -139,17 +163,17 @@ fun CreateProjectScreen(
                             FilterChip(
                                 selected = state.targetDurationSeconds == sec,
                                 onClick = { viewModel.onDurationSelect(sec) },
-                                label = { Text("${sec}s") }
+                                label = { Text("${sec} စက္ကန့်") }
                             )
                         }
                     }
 
-                    Text("ပုံပြင်အမျိုးအစား (Genre)", style = MaterialTheme.typography.titleMedium)
+                    Text("ဇာတ်လမ်းပုံစံ", style = MaterialTheme.typography.titleMedium)
                     Row(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        StoryStyle.entries.forEach { st ->
+                        StoryStyle.jatakaFocusedEntries.forEach { st ->
                             FilterChip(
                                 selected = state.storyStyle == st,
                                 onClick = { viewModel.onStyleSelect(st) },
@@ -158,25 +182,13 @@ fun CreateProjectScreen(
                         }
                     }
 
-                    Text("အသံနေအသံထား (Tone)", style = MaterialTheme.typography.titleMedium)
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        StoryTone.entries.forEach { tone ->
-                            FilterChip(
-                                selected = state.storyTone == tone,
-                                onClick = { viewModel.onToneSelect(tone) },
-                                label = { Text(tone.displayLabelMy) }
-                            )
-                        }
-                    }
-
                     OutlinedTextField(
                         value = state.additionalInstructions,
                         onValueChange = viewModel::onInstructionsChange,
-                        label = { Text("ထပ်ဆောင်းညွှန်ကြားချက် (Optional)") },
+                        label = { Text("ထပ်ဆောင်းမှတ်ချက် (မထည့်လည်းရပါ)") },
+                        placeholder = { Text("ဥပမာ — ကလေးများ နားလည်လွယ်စေရန် ရိုးရှင်းသော စကားလုံးများ သုံးပေးပါ") },
                         minLines = 2,
+                        maxLines = 4,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -185,38 +197,20 @@ fun CreateProjectScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     StudioGoldButton(
-                        text = "AI ဖြင့် ပုံပြင်ဖန်တီးမည် (Groq / Gemini)",
+                        text = "ဇာတ်လမ်း Script ထုတ်မည်",
                         onClick = { viewModel.createAndGenerateStory(overrideProvider = null) },
                         loading = state.isSubmitting,
                         icon = Icons.Outlined.AutoAwesome,
                         modifier = Modifier.fillMaxWidth(),
                         testTag = "create_and_generate_button"
                     )
-                    Row(
+                    StudioOutlinedButton(
+                        text = "Draft သိမ်းမည်",
+                        onClick = viewModel::createDraftOnly,
+                        enabled = !state.isSubmitting,
+                        icon = Icons.Outlined.Save,
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        StudioOutlinedButton(
-                            text = "Draft သာသိမ်းမည်",
-                            onClick = viewModel::createDraftOnly,
-                            enabled = !state.isSubmitting,
-                            icon = Icons.Outlined.Save,
-                            modifier = Modifier.weight(1f),
-                            testTag = "create_draft_only_button"
-                        )
-                        StudioOutlinedButton(
-                            text = "Mock စမ်းသပ်",
-                            onClick = { viewModel.createAndGenerateStory(overrideProvider = AiProviderId.MOCK) },
-                            enabled = !state.isSubmitting,
-                            icon = Icons.Outlined.Science,
-                            modifier = Modifier.weight(1f),
-                            testTag = "create_mock_story_button"
-                        )
-                    }
-                    Text(
-                        "မှတ်ချက် — Mock စမ်းသပ်ခလုတ်သည် UI/Workflow Offline စမ်းသပ်ရန်သာဖြစ်ပြီး Real AI မဟုတ်ပါ။",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = StudioColors.SecondaryText
+                        testTag = "create_draft_only_button"
                     )
                 }
             }

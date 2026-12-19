@@ -80,7 +80,7 @@ fun ExportStudioScreen(
         topBar = {
             StudioTopBar(
                 title = "Export & Render Studio",
-                subtitle = "Part 5 & 6 • H.264 / AAC 48 kHz MP4",
+                subtitle = "H.264 / AAC MP4 ဗီဒီယို ထုတ်လုပ်သိမ်းဆည်းမည်",
                 onBack = onBack
             )
         }

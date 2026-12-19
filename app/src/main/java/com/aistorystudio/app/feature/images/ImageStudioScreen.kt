@@ -80,8 +80,8 @@ fun ImageStudioScreen(
         containerColor = StudioColors.Obsidian,
         topBar = {
             StudioTopBar(
-                title = "Scene Image Studio",
-                subtitle = "Part 3 • 9:16 Visual Generation & Approval",
+                title = "ဇာတ်တော် ပုံကြမ်း စတူဒီယို",
+                subtitle = "9:16 ပန်းချီပုံစံ ရွေးချယ်ပြီး အခန်းအလိုက် ပုံထုတ်လုပ်မည်",
                 onBack = onBack
             )
         }
@@ -100,12 +100,19 @@ fun ImageStudioScreen(
 
             item {
                 StudioCard {
-                    Text("Art Style & Image Provider", style = MaterialTheme.typography.titleMedium)
+                    Text("ပန်းချီပုံစံနှင့် ပုံထုတ်စနစ်", style = MaterialTheme.typography.titleMedium)
+                    val styleChoices = remember(state.selectedStyle) {
+                        if (state.selectedStyle in VisualStyleOption.jatakaPresets) {
+                            VisualStyleOption.jatakaPresets
+                        } else {
+                            listOf(state.selectedStyle) + VisualStyleOption.jatakaPresets
+                        }
+                    }
                     Row(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        VisualStyleOption.entries.forEach { st ->
+                        styleChoices.forEach { st ->
                             FilterChip(
                                 selected = state.selectedStyle == st,
                                 onClick = { viewModel.selectArtStyle(st) },
@@ -113,11 +120,16 @@ fun ImageStudioScreen(
                             )
                         }
                     }
+                    val providerChoices = remember(state.selectedProvider) {
+                        ImageProviderOption.entries.filter {
+                            it != ImageProviderOption.MOCK_IMAGE || it == state.selectedProvider
+                        }
+                    }
                     Row(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        ImageProviderOption.entries.forEach { opt ->
+                        providerChoices.forEach { opt ->
                             FilterChip(
                                 selected = state.selectedProvider == opt,
                                 onClick = { viewModel.selectProvider(opt) },
@@ -126,7 +138,7 @@ fun ImageStudioScreen(
                         }
                     }
                     StudioGoldButton(
-                        text = "Pending Scene အားလုံး ထုတ်လုပ်မည်",
+                        text = "ပုံမရှိသေးသော အခန်းအားလုံး ထုတ်မည်",
                         onClick = viewModel::generateAllPendingScenes,
                         icon = Icons.Outlined.AutoAwesome,
                         modifier = Modifier.fillMaxWidth()

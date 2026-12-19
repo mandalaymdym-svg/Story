@@ -110,17 +110,17 @@ fun HomeScreen(
                 ) {
                     if (state.settings.freeOnlyMode) {
                         StatusBadge(
-                            text = "FREE ONLY MODE • NO AUTO-CHARGE",
+                            text = "FREE MODE",
                             color = StudioColors.SuccessGreen
                         )
                     }
                     Text(
-                        text = "AI STORY STUDIO",
-                        style = MaterialTheme.typography.displaySmall,
+                        text = "၅၅၀ ဇာတ်တော် စတူဒီယို",
+                        style = MaterialTheme.typography.headlineMedium,
                         color = StudioColors.PrimaryGold
                     )
                     Text(
-                        text = "ရုပ်ရှင်အဆင့် AI ပုံပြင်၊ ဇာတ်ကောင်၊ မြန်မာအသံနှင့် ဗီဒီယိုထုတ်လုပ်ရေး စတူဒီယို",
+                        text = "ဇာတ်နာမည်ရေးရုံဖြင့် Script • ပုံကြမ်း • မြန်မာအသံ • MP4 ဗီဒီယို",
                         style = MaterialTheme.typography.bodyMedium,
                         color = StudioColors.PrimaryText
                     )
@@ -135,7 +135,7 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 StudioGoldButton(
-                    text = "ပုံပြင်အသစ် ဖန်တီးမည်",
+                    text = "ဇာတ်တော်အသစ် ဖန်တီးမည်",
                     onClick = onCreateClick,
                     icon = Icons.Outlined.AutoAwesome,
                     modifier = Modifier.weight(1f),
@@ -157,18 +157,18 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 StatTile(
-                    label = "စုစုပေါင်း ပရောဂျက်",
+                    label = "စုစုပေါင်း ဇာတ်တော်",
                     value = state.totalProjects.toString(),
                     accent = StudioColors.PrimaryGold,
                     modifier = Modifier.weight(1f)
                 )
                 StatTile(
-                    label = "Story Provider",
+                    label = "AI အခြေအနေ",
                     value = when (primaryCfg.connectionStatus) {
-                        ConnectionState.CONNECTED -> "Connected"
+                        ConnectionState.CONNECTED -> "ချိတ်ဆက်ပြီး"
                         ConnectionState.AUTH_VERIFIED_ONLY -> "Auth OK"
-                        ConnectionState.RATE_LIMITED -> "Rate Limit"
-                        else -> "Not Ready"
+                        ConnectionState.RATE_LIMITED -> "Quota ပြည့်"
+                        else -> "မချိတ်ရသေး"
                     },
                     accent = when (primaryCfg.connectionStatus) {
                         ConnectionState.CONNECTED -> StudioColors.SuccessGreen
@@ -180,7 +180,7 @@ fun HomeScreen(
             }
         }
 
-        // Studio Pipeline Quick Hub
+        // 4-Step Jataka Pipeline
         item {
             StudioCard {
                 Row(
@@ -188,10 +188,10 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(Icons.Outlined.Shield, contentDescription = null, tint = StudioColors.PrimaryGold, modifier = Modifier.size(18.dp))
-                    Text("End-to-End Production Studio", style = MaterialTheme.typography.titleMedium)
+                    Text("ဇာတ်တော် ဗီဒီယို ထုတ်လုပ်မှု အဆင့် (၄) ဆင့်", style = MaterialTheme.typography.titleMedium)
                 }
                 Text(
-                    "1) Story → 2) Characters & Images → 3) Myanmar Voice (Nara Mini V1) → 4) Timeline & Subtitles → 5) MP4 Export",
+                    "၁) ဇာတ်နာမည်ထည့် → ၂) AI Script နှင့် အခန်းခွဲ → ၃) ပုံကြမ်းနှင့် မြန်မာအသံ → ၄) ဗီဒီယို MP4 ထုတ်",
                     style = MaterialTheme.typography.bodyMedium,
                     color = StudioColors.SecondaryText
                 )
@@ -200,7 +200,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     StudioOutlinedButton(
-                        text = "AI စတူဒီယို",
+                        text = "စတူဒီယို",
                         onClick = onAiStudioClick,
                         icon = Icons.Outlined.MovieCreation,
                         modifier = Modifier.weight(1f),
@@ -224,7 +224,7 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("မကြာသေးမီ ပရောဂျက်များ", style = MaterialTheme.typography.titleLarge)
+                Text("မကြာသေးမီ ဇာတ်တော်များ", style = MaterialTheme.typography.titleLarge)
                 if (state.totalProjects > 0) {
                     Text(
                         text = "အားလုံးကြည့်မည်",
@@ -243,9 +243,9 @@ fun HomeScreen(
             item {
                 StudioEmptyState(
                     icon = Icons.Outlined.GraphicEq,
-                    titleMy = "ပရောဂျက် မရှိသေးပါ",
-                    messageMy = "သင်၏ ပထမဆုံး ရုပ်ရှင်အဆင့် AI ပုံပြင်ကို စတင်ဖန်တီးပြီး Character, Image, Myanmar Voice နှင့် MP4 Video ထုတ်လုပ်လိုက်ပါ။",
-                    actionLabel = "ပထမဆုံး ပရောဂျက် ဖန်တီးမည်",
+                    titleMy = "ဇာတ်တော် မရှိသေးပါ",
+                    messageMy = "မဟောသဓာဇာတ်၊ သုဝဏ္ဏသာမဇာတ် စသည့် ဇာတ်တော်နာမည်တစ်ခုခုကို ရေးထည့်ပြီး ပုံပြင်ဗီဒီယို စတင်ဖန်တီးလိုက်ပါ။",
+                    actionLabel = "ပထမဆုံး ဇာတ်တော် ဖန်တီးမည်",
                     onAction = onCreateClick
                 )
             }

@@ -26,7 +26,7 @@ data class ImageStudioUiState(
     val sceneImages: List<SceneImageCandidate> = emptyList(),
     val jobs: List<ImageGenerationJobRecord> = emptyList(),
     val selectedProvider: ImageProviderOption = ImageProviderOption.POLLINATIONS_FREE,
-    val selectedStyle: VisualStyleOption = VisualStyleOption.CINEMATIC_REALISM,
+    val selectedStyle: VisualStyleOption = VisualStyleOption.MYANMAR_STORYBOOK,
     val messageMy: String? = null,
     val errorMy: String? = null
 )
@@ -38,7 +38,7 @@ class ImageStudioViewModel(
 ) : ViewModel() {
 
     private val activeProjectId = MutableStateFlow(-1L)
-    private val selectedStyle = MutableStateFlow(VisualStyleOption.CINEMATIC_REALISM)
+    private val selectedStyle = MutableStateFlow(VisualStyleOption.MYANMAR_STORYBOOK)
     private val messageFlow = MutableStateFlow<String?>(null)
     private val errorFlow = MutableStateFlow<String?>(null)
 

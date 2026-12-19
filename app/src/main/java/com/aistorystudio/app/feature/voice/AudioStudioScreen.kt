@@ -72,7 +72,7 @@ fun AudioStudioScreen(
         topBar = {
             StudioTopBar(
                 title = "Myanmar Voice & Audio Studio",
-                subtitle = "Part 4 • Nara Mini V1 TTS & 48 kHz Mixer",
+                subtitle = "Nara Mini V1 မြန်မာ Voiceover နှင့် နောက်ခံတေးသံ",
                 onBack = onBack
             )
         }

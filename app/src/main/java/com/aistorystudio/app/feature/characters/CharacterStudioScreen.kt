@@ -71,7 +71,7 @@ fun CharacterStudioScreen(
         topBar = {
             StudioTopBar(
                 title = "Character Studio",
-                subtitle = "Part 3 • Visual Identity & Reference Bible",
+                subtitle = "ဇာတ်ကောင်ပုံပန်းသဏ္ဌာန်နှင့် ဝတ်စားဆင်ယင်မှု ညီညွတ်ရေး",
                 onBack = onBack
             )
         }

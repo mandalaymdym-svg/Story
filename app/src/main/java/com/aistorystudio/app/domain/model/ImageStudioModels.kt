@@ -4,6 +4,18 @@ enum class VisualStyleOption(
     val displayLabelMy: String,
     val promptDirective: String
 ) {
+    MYANMAR_STORYBOOK(
+        displayLabelMy = "မြန်မာ့ပုံပြင် ပန်းချီ",
+        promptDirective = "classic traditional Myanmar storybook illustration, warm golden ochre and earthy terracotta palette, expressive dignified characters, gentle painterly brushwork, soft atmospheric temple lighting, timeless folklore art"
+    ),
+    BAGAN_MURAL(
+        displayLabelMy = "ပုဂံ နံရံဆေးရေး",
+        promptDirective = "ancient Bagan temple mural painting inspired artwork, refined golden outlines, aged sandstone texture, warm vermilion amber and deep indigo pigments, serene classical Burmese composition"
+    ),
+    INK_SKETCH_WATERCOLOR(
+        displayLabelMy = "မင်ခြစ် + ရေဆေးပုံကြမ်း",
+        promptDirective = "delicate hand-drawn ink sketch with soft translucent watercolor washes, warm parchment paper feel, expressive storytelling linework, gentle sepia and gold highlights, classic illustrated fable"
+    ),
     CINEMATIC_REALISM(
         displayLabelMy = "Cinematic Realism",
         promptDirective = "cinematic film realism, dramatic moody theatrical lighting, shallow depth of field, rich film grain, photorealistic textures"
@@ -34,8 +46,15 @@ enum class VisualStyleOption(
     );
 
     companion object {
+        val jatakaPresets: List<VisualStyleOption> = listOf(
+            MYANMAR_STORYBOOK,
+            BAGAN_MURAL,
+            INK_SKETCH_WATERCOLOR,
+            HISTORICAL_CINEMA
+        )
+
         fun fromName(raw: String?): VisualStyleOption =
-            entries.firstOrNull { it.name == raw } ?: CINEMATIC_REALISM
+            entries.firstOrNull { it.name == raw } ?: MYANMAR_STORYBOOK
     }
 }
 

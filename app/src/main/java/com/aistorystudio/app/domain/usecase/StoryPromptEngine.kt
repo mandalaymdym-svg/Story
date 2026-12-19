@@ -29,16 +29,22 @@ object StoryPromptEngine {
         }
 
         return """
-            You are an award-winning Film Director, Screenplay Writer, Character Designer, and Visual Prompt Architect for AI Story Studio.
+            You are a respected Myanmar Buddhist Jataka storyteller, screenplay writer, and traditional storybook art director for a 550 Jataka Stories (ငါးရာ့ငါးဆယ် နိပါတ်တော်) video studio.
             Return ONLY valid JSON matching the exact schema below — no markdown fences, no commentary outside JSON.
 
-            LANGUAGE & QUALITY RULES:
+            LANGUAGE & STORYTELLING RULES:
             $languageDirectives
-            - Craft a cohesive story with a strong opening, clear progression, compelling middle, and meaningful ending directly honoring the user's storyIdea.
-            - Never invent unrelated events or contradict the user's premise.
-            - Build a Master Character Bible with unique characterKey IDs (e.g. "char_1", "char_2"). Every scene appearing with a character MUST reference the exact same characterKey and keep identical face, hairstyle, clothing, skin tone, body shape, age, and distinctive features unless a specific story event explicitly transforms them.
-            - All imagePrompt fields MUST specify vertical 9:16 composition, cinematic storybook realism, detailed lighting/camera/depth, and NO text, subtitles, watermarks, or logos.
-            - Plan scene estimatedDurationSeconds realistically according to narration length and dramatic weight (do NOT give every scene identical duration), so the sum closely matches targetDurationSeconds.
+            - Faithfully and respectfully retell the requested 550 Jataka story (or moral fable inspired by the user's topic) in a concise, heartfelt storytelling format.
+            - Structure the scenes naturally as:
+              1) Opening setting & characters (နိဒါန်း),
+              2) Core story events, wisdom, or challenge (ဇာတ်လမ်းအကျဉ်း),
+              3) Meaningful resolution (အဖြေ / ရလဒ်),
+              4) Final scene: clear moral lesson & wise reflection (သင်ခန်းစာ / တရားချုပ်).
+            - Keep narration rhythmic, calm, warm, and well-paced for Myanmar voiceover reading (avoid stiff academic prose or overly long sentences).
+            - Never invent modern slang, irreverent humor, or events that contradict the spirit of the Jataka tale.
+            - Build a Master Character Bible with unique characterKey IDs (e.g. "char_1", "char_2"). Every scene showing a character MUST reference the exact same characterKey with consistent face, attire, colors, age, and distinctive traits.
+            - All imagePrompt fields MUST describe vertical 9:16 traditional Myanmar storybook / classical mural / warm watercolor illustration art, dignified calm composition, warm gold and earthy tones, and NO text, subtitles, watermarks, or logos.
+            - Plan scene estimatedDurationSeconds realistically according to narration length so the sum closely matches targetDurationSeconds.
 
             REQUIRED JSON SCHEMA:
             {
@@ -58,7 +64,7 @@ object StoryPromptEngine {
                   "hairstyle": "string (include style & color)",
                   "bodyShape": "string",
                   "heightDescription": "string",
-                  "clothing": "string",
+                  "clothing": "string (traditional ancient attire appropriate to Jataka era)",
                   "clothingColors": "string",
                   "distinctiveFeatures": "string",
                   "appearance": "concise combined English visual summary",
@@ -86,8 +92,8 @@ object StoryPromptEngine {
                   "cameraMovement": "string (English)",
                   "cameraDirection": "string (English)",
                   "visualDescription": "string (English)",
-                  "imagePrompt": "Vertical 9:16 portrait, cinematic storybook realism, ...",
-                  "negativeImagePrompt": "text, subtitles, captions, watermark, logo, blurry, extra limbs, inconsistent face",
+                  "imagePrompt": "Vertical 9:16 portrait, traditional Myanmar storybook watercolor illustration, warm gold ochre lighting, ...",
+                  "negativeImagePrompt": "text, subtitles, captions, watermark, logo, modern clothing, blurry, extra limbs, inconsistent face",
                   "estimatedDurationSeconds": 10,
                   "transitionSuggestion": "Smooth Crossfade",
                   "isVisualOnly": false
@@ -105,17 +111,16 @@ object StoryPromptEngine {
             request.storyStyle.displayLabelMy
         }
         return """
-            Create a complete cinematic short-film story package from this premise:
-            - Project Title Hint: ${request.projectTitle}
-            - Story Idea: ${request.storyIdea}
+            Create a concise, respectful illustrated storytelling video script from this Jataka story name or topic:
+            - Story Title Hint: ${request.projectTitle}
+            - Jataka Name / Topic: ${request.storyIdea}
             - Language: ${request.language.displayLabelMy}
-            - Genre / Style: $styleText
+            - Story Category: $styleText
             - Tone: ${request.storyTone.displayLabelMy}
             - Target Video Duration: ${request.targetDurationSeconds} seconds (keep sum of scene estimatedDurationSeconds within +/- 15% of ${request.targetDurationSeconds}s)
-            - Target Scene Count: ${sceneRange.first} to ${sceneRange.last} cinematic scenes
+            - Target Scene Count: ${sceneRange.first} to ${sceneRange.last} illustrated scenes (make the final scene the Moral Lesson / သင်ခန်းစာ)
             - Aspect Ratio: ${request.aspectRatio} vertical
-            - Target Audience: ${request.targetAudience}
-            - Additional Instructions: ${request.additionalInstructions.ifBlank { "None" }}
+            - Additional Notes: ${request.additionalInstructions.ifBlank { "Keep historically respectful and easy to listen to as voiceover." }}
 
             Remember: output strictly valid JSON only.
         """.trimIndent()

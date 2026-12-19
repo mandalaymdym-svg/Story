@@ -3,14 +3,19 @@ package com.aistorystudio.app.feature.editor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aistorystudio.app.domain.model.AiProviderId
+import com.aistorystudio.app.domain.model.ImageProviderOption
 import com.aistorystudio.app.domain.model.SceneStatus
 import com.aistorystudio.app.domain.model.StoryGenerationOutcome
 import com.aistorystudio.app.domain.model.StoryGenerationRequest
 import com.aistorystudio.app.domain.model.StoryGenerationStage
 import com.aistorystudio.app.domain.model.StoryProject
 import com.aistorystudio.app.domain.model.StoryScene
+import com.aistorystudio.app.domain.repository.AudioStudioRepository
+import com.aistorystudio.app.domain.repository.ImageStudioRepository
 import com.aistorystudio.app.domain.repository.ProjectRepository
+import com.aistorystudio.app.domain.repository.ProviderSettingsRepository
 import com.aistorystudio.app.domain.repository.StoryGenerationRepository
+import com.aistorystudio.app.domain.repository.VideoStudioRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,7 +39,11 @@ data class StoryEditorUiState(
 
 class StoryEditorViewModel(
     private val projectRepository: ProjectRepository,
-    private val storyGenerationRepository: StoryGenerationRepository
+    private val storyGenerationRepository: StoryGenerationRepository,
+    private val imageStudioRepository: ImageStudioRepository,
+    private val audioStudioRepository: AudioStudioRepository,
+    private val videoStudioRepository: VideoStudioRepository,
+    private val providerSettingsRepository: ProviderSettingsRepository
 ) : ViewModel() {
 
     private val activeProjectId = MutableStateFlow(-1L)
@@ -190,6 +199,57 @@ class StoryEditorViewModel(
                 .onFailure { errorMsg.value = it.message ?: "Character ပြန်ဖန်တီး၍မရပါ။" }
             busyState.value = false
             stageState.value = null
+        }
+    }
+
+    fun autoProduceVideoAssets(fullStory: String, summary: String) {
+        val project = uiState.value.project ?: return
+        if (busyState.value) return
+        if (project.scenes.isEmpty()) {
+            errorMsg.value = "ပုံကြမ်းနှင့် အသံ ထုတ်ရန် ဇာတ်ဝင်ခန်း Script ကို အရင်ဖန်တီးပါ။"
+            return
+        }
+        viewModelScope.launch {
+            busyState.value = true
+            errorMsg.value = null
+            statusMsg.value = null
+            try {
+                val pid = project.id
+                projectRepository.updateFullStoryAndSummary(pid, fullStory, summary)
+                projectRepository.updateStoryApproval(pid, true)
+                unsavedFlag.value = false
+
+                val imageProvider = providerSettingsRepository.getCurrentSettings().selectedImageProvider
+                val imageSummary = if (imageProvider == ImageProviderOption.MANUAL_UPLOAD) {
+                    "ပုံ: ကိုယ်တိုင်တင်ရန် ရွေးထားပါသည်"
+                } else {
+                    val imgRes = imageStudioRepository.enqueueAllPendingScenes(pid, imageProvider)
+                    imgRes.fold(
+                        onSuccess = { count -> "ပုံ $count ခန်း Queue တင်ပြီး" },
+                        onFailure = { "ပုံ Queue မအောင်မြင်ပါ (${it.message ?: "Error"})" }
+                    )
+                }
+
+                val ttsRes = audioStudioRepository.enqueueAllPendingSpeech(
+                    projectId = pid,
+                    voiceId = "shoon",
+                    speakingRate = 0.95f
+                )
+                val ttsSummary = ttsRes.fold(
+                    onSuccess = { count -> "မြန်မာအသံ $count ခန်း Queue တင်ပြီး" },
+                    onFailure = { "အသံ Queue မအောင်မြင်ပါ (${it.message ?: "Error"})" }
+                )
+
+                videoStudioRepository.syncAndRecalculateTimeline(pid)
+                val subtitles = videoStudioRepository.generateAutoSubtitles(pid)
+
+                statusMsg.value = "အတည်ပြုပြီး နောက်ကွယ်လုပ်ငန်း စတင်လိုက်ပါပြီ — $imageSummary • $ttsSummary • စာတန်းထိုး ${subtitles.size} ကြောင်း ပြင်ဆင်ပြီး။ ပုံနှင့် အသံပြီးစီးပါက Video Editor မှ MP4 ထုတ်နိုင်ပါသည်။"
+            } catch (t: Throwable) {
+                errorMsg.value = "အလိုအလျောက် ပြင်ဆင်မှု မအောင်မြင်ပါ: ${t.message ?: "Unknown error"}"
+            } finally {
+                busyState.value = false
+                stageState.value = null
+            }
         }
     }
 

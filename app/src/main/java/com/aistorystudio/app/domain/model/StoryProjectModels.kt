@@ -15,20 +15,28 @@ enum class StoryLanguage(
 }
 
 enum class StoryStyle(val displayLabelMy: String) {
+    JATAKA_TALE("ငါးရာ့ငါးဆယ် ဇာတ်တော်"),
+    MORAL_STORY("ကိုယ်ကျင့်တရားပုံပြင်"),
+    HISTORICAL("သမိုင်းဝင် ဇာတ်ကြောင်း"),
+    EDUCATIONAL("ပညာပေး ဇာတ်လမ်း"),
     FANTASY("စိတ်ကူးယဉ် (Fantasy)"),
     EMOTIONAL("စိတ်ခံစားမှု (Emotional)"),
     ADVENTURE("စွန့်စားခန်း (Adventure)"),
     MYSTERY("လျှို့ဝှက်ဆန်းကြယ် (Mystery)"),
     COMEDY("ဟာသ (Comedy)"),
     HORROR("ထိတ်လန့်ဖွယ် (Horror)"),
-    HISTORICAL("သမိုင်းကြောင်း (Historical)"),
-    EDUCATIONAL("ပညာပေး (Educational)"),
-    MORAL_STORY("ကိုယ်ကျင့်တရားပုံပြင် (Moral Story)"),
     CUSTOM("ကိုယ်တိုင်သတ်မှတ် (Custom)");
 
     companion object {
+        val jatakaFocusedEntries: List<StoryStyle> = listOf(
+            JATAKA_TALE,
+            MORAL_STORY,
+            HISTORICAL,
+            EDUCATIONAL
+        )
+
         fun fromName(raw: String?): StoryStyle =
-            entries.firstOrNull { it.name == raw } ?: FANTASY
+            entries.firstOrNull { it.name == raw } ?: JATAKA_TALE
     }
 }
 

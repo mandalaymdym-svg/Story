@@ -2,6 +2,11 @@ package com.aistorystudio.app
 
 import com.aistorystudio.app.core.common.SecuritySanitizer
 import com.aistorystudio.app.domain.model.AiProviderId
+import com.aistorystudio.app.domain.model.StoryLanguage
+import com.aistorystudio.app.domain.model.StoryStyle
+import com.aistorystudio.app.domain.model.SupportedModelsConfig
+import com.aistorystudio.app.domain.model.VisualStyleOption
+import com.aistorystudio.app.domain.usecase.StoryPromptEngine
 import com.aistorystudio.app.domain.usecase.StoryQualityValidator
 import com.aistorystudio.app.domain.usecase.StoryResponseParser
 import org.junit.Assert.assertEquals
@@ -163,5 +168,31 @@ class StoryEngineAndValidationTest {
         assertFalse(clean.contains(gemini))
         assertFalse(clean.contains(hf))
         assertTrue(clean.contains("[REDACTED_KEY]"))
+    }
+
+    @Test
+    fun storyPromptEngine_includesJatakaMoralLessonAndTraditionalArt() {
+        val sys = StoryPromptEngine.buildSystemPrompt(StoryLanguage.MYANMAR)
+        assertTrue(sys.contains("550 Jataka"))
+        assertTrue(sys.contains("သင်ခန်းစာ"))
+        assertTrue(sys.contains("traditional Myanmar storybook"))
+        assertEquals(StoryStyle.JATAKA_TALE, StoryStyle.fromName("UNKNOWN_STYLE"))
+        assertEquals(VisualStyleOption.MYANMAR_STORYBOOK, VisualStyleOption.fromName("UNKNOWN_STYLE"))
+    }
+
+    @Test
+    fun supportedModelsConfig_normalizesRetiredGroqModels() {
+        assertEquals(
+            "openai/gpt-oss-120b",
+            SupportedModelsConfig.normalizeLegacyModelId(AiProviderId.GROQ, "llama-3.3-70b-versatile")
+        )
+        assertEquals(
+            "openai/gpt-oss-20b",
+            SupportedModelsConfig.normalizeLegacyModelId(AiProviderId.GROQ, "llama-3.1-8b-instant")
+        )
+        assertEquals(
+            "meta-llama/llama-4-scout-17b-16e-instruct",
+            SupportedModelsConfig.normalizeLegacyModelId(AiProviderId.GROQ, "meta-llama/llama-4-scout-17b-16e-instruct")
+        )
     }
 }

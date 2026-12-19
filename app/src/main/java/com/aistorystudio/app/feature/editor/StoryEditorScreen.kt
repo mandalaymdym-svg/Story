@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.MovieCreation
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.AlertDialog
@@ -46,7 +47,6 @@ import com.aistorystudio.app.core.designsystem.StudioColors
 import com.aistorystudio.app.core.designsystem.StudioGoldButton
 import com.aistorystudio.app.core.designsystem.StudioOutlinedButton
 import com.aistorystudio.app.core.designsystem.StudioTopBar
-import com.aistorystudio.app.domain.model.AiProviderId
 import com.aistorystudio.app.domain.model.StoryScene
 import org.koin.androidx.compose.koinViewModel
 
@@ -72,8 +72,8 @@ fun StoryEditorScreen(
         containerColor = StudioColors.Obsidian,
         topBar = {
             StudioTopBar(
-                title = project?.title ?: "Story Editor",
-                subtitle = if (project?.isMockGenerated == true) "MOCK TEST DATA (AI မဟုတ်ပါ)" else "Part 2 • Story & Scene Editor",
+                title = project?.title ?: "ဇာတ်ညွှန်း ပြင်ဆင်ရန်",
+                subtitle = "ဇာတ်လမ်း • အခန်းခွဲ • ပုံကြမ်းနှင့် အသံ ပြင်ဆင်မည်",
                 onBack = onBack,
                 actions = {
                     IconButton(onClick = viewModel::addBlankScene, modifier = Modifier.testTag("editor_add_scene")) {
@@ -128,30 +128,34 @@ fun StoryEditorScreen(
                 }
             }
 
-            // AI Story Generation Controls
+            // AI Story Generation & One-Tap Auto-Produce Controls
             item {
                 StudioCard {
-                    Text("AI Story Generation", style = MaterialTheme.typography.titleMedium)
+                    Text("ဇာတ်တော် Script နှင့် အလိုအလျောက် ပြင်ဆင်မှု", style = MaterialTheme.typography.titleMedium)
                     Text(
                         "လက်ရှိ: ${project?.scenes?.size ?: 0} ခန်း • ${project?.characters?.size ?: 0} ဇာတ်ကောင် • ခန့်မှန်း ${project?.totalEstimatedSceneDurationSeconds ?: 0}s",
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (!project?.scenes.isNullOrEmpty()) {
                         StudioGoldButton(
-                            text = "AI ထုတ်လုပ်မည်",
-                            onClick = { viewModel.generateFullStory(overrideProvider = null, preserveApproved = true) },
+                            text = "ပုံကြမ်း • အသံ • စာတန်းထိုး တစ်ခါတည်းပြင်ဆင်မည်",
+                            onClick = { viewModel.autoProduceVideoAssets(fullStoryDraft, summaryDraft) },
                             loading = state.isGenerating,
-                            icon = Icons.Outlined.AutoAwesome,
-                            modifier = Modifier.weight(1f)
-                        )
-                        StudioOutlinedButton(
-                            text = "Mock",
-                            onClick = { viewModel.generateFullStory(overrideProvider = AiProviderId.MOCK, preserveApproved = false) },
-                            enabled = !state.isGenerating
+                            icon = Icons.Outlined.MovieCreation,
+                            modifier = Modifier.fillMaxWidth(),
+                            testTag = "editor_auto_produce_button"
                         )
                     }
                     StudioOutlinedButton(
-                        text = "Character Bible ပြန်ထုတ်မည်",
+                        text = "AI ဖြင့် Script အသစ်ပြန်ထုတ်မည်",
+                        onClick = { viewModel.generateFullStory(overrideProvider = null, preserveApproved = true) },
+                        enabled = !state.isGenerating,
+                        icon = Icons.Outlined.AutoAwesome,
+                        modifier = Modifier.fillMaxWidth(),
+                        testTag = "editor_regenerate_story_button"
+                    )
+                    StudioOutlinedButton(
+                        text = "ဇာတ်ကောင် စာရင်း ပြန်ထုတ်မည်",
                         onClick = viewModel::regenerateCharacters,
                         enabled = !state.isGenerating,
                         icon = Icons.Outlined.Refresh,

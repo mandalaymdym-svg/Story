@@ -101,44 +101,44 @@ fun AiStudioHubScreen(
                 item {
                     StudioStageCard(
                         icon = Icons.Outlined.AutoStories,
-                        title = "Part 2 • Story & Scene Editor",
-                        subtitle = "ဇာတ်လမ်းအပြည့်အစုံ၊ Scene 6–10 ခန်းနှင့် Narration ပြင်ဆင်/အတည်ပြုမည်",
-                        badge = "${activeProject.scenes.size} Scenes",
+                        title = "ဇာတ်ညွှန်းနှင့် အခန်းများ",
+                        subtitle = "ဇာတ်လမ်းအတိုချုပ်၊ အခန်းခွဲ၊ Narration နှင့် သင်ခန်းစာ ပြင်ဆင်/အတည်ပြုမည်",
+                        badge = "${activeProject.scenes.size} ခန်း",
                         onClick = { onOpenStoryEditor(activeProject.id) }
                     )
                 }
                 item {
                     StudioStageCard(
                         icon = Icons.Outlined.PersonOutline,
-                        title = "Part 3 • Character Studio",
-                        subtitle = "Character Visual Identity နှင့် Reference ပုံများ ထိန်းသိမ်းမည်",
-                        badge = "${activeProject.characters.size} Chars",
+                        title = "ဇာတ်ကောင်များ",
+                        subtitle = "ဇာတ်ကောင်ပုံပန်းသဏ္ဌာန်နှင့် ဝတ်စားဆင်ယင်မှု ညီညွတ်အောင် ထိန်းသိမ်းမည်",
+                        badge = "${activeProject.characters.size} ဦး",
                         onClick = { onOpenCharacters(activeProject.id) }
                     )
                 }
                 item {
                     StudioStageCard(
                         icon = Icons.Outlined.Image,
-                        title = "Part 3 • Scene Image Studio",
-                        subtitle = "HF / Pollinations / Manual Upload ဖြင့် Scene ပုံများ ထုတ်လုပ်အတည်ပြုမည်",
-                        badge = "9:16 Studio",
+                        title = "ပုံကြမ်းနှင့် ရုပ်ပုံများ",
+                        subtitle = "မြန်မာ့ပုံပြင် ပန်းချီ၊ ပုဂံနံရံဆေးရေး၊ ရေဆေးပုံကြမ်း 9:16 ထုတ်လုပ်မည်",
+                        badge = "9:16 ပုံ",
                         onClick = { onOpenImages(activeProject.id) }
                     )
                 }
                 item {
                     StudioStageCard(
                         icon = Icons.Outlined.GraphicEq,
-                        title = "Part 4 • Myanmar Voice & Audio Mixer",
-                        subtitle = "Nara Mini V1 TTS, BGM, SFX နှင့် Audio Timeline ချိတ်ဆက်မည်",
-                        badge = "48 kHz Mix",
+                        title = "မြန်မာအသံနှင့် နောက်ခံတေး",
+                        subtitle = "Nara Mini V1 မြန်မာ Voiceover နှင့် နောက်ခံတေးသံ ချိတ်ဆက်မည်",
+                        badge = "မြန်မာအသံ",
                         onClick = { onOpenVoice(activeProject.id) }
                     )
                 }
                 item {
                     StudioStageCard(
                         icon = Icons.Outlined.MovieCreation,
-                        title = "Part 5 • Video Timeline & Subtitles",
-                        subtitle = "Ken Burns Motion, Transition နှင့် မြန်မာ Unicode Subtitle ညှိမည်",
+                        title = "ဗီဒီယို အချိန်ဇယားနှင့် စာတန်းထိုး",
+                        subtitle = "Motion, ကူးပြောင်းမှုနှင့် မြန်မာ Unicode စာတန်းထိုး ညှိနှိုင်းမည်",
                         badge = "30 FPS",
                         onClick = { onOpenVideoEditor(activeProject.id) }
                     )
@@ -146,9 +146,9 @@ fun AiStudioHubScreen(
                 item {
                     StudioStageCard(
                         icon = Icons.Outlined.VideoFile,
-                        title = "Part 5 & 6 • Render & MP4 Export",
-                        subtitle = "H.264/AAC MP4 Render, Preview, Gallery Save နှင့် Share ပြုလုပ်မည်",
-                        badge = "MP4 Output",
+                        title = "MP4 ဗီဒီယို ထုတ်လုပ်မည်",
+                        subtitle = "ဗီဒီယို Render ဆွဲခြင်း၊ အစမ်းကြည့်ခြင်းနှင့် ဖုန်းထဲသိမ်းဆည်းခြင်း",
+                        badge = "MP4",
                         onClick = { onOpenExport(activeProject.id) }
                     )
                 }

@@ -135,7 +135,7 @@ fun SettingsScreen(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        listOf(AiProviderId.GROQ, AiProviderId.GEMINI, AiProviderId.MOCK).forEach { id ->
+                        listOf(AiProviderId.GROQ, AiProviderId.GEMINI).forEach { id ->
                             FilterChip(
                                 selected = settings.primaryStoryProvider == id,
                                 onClick = { viewModel.setPrimaryProvider(id) },
@@ -186,7 +186,9 @@ fun SettingsScreen(
                 var customModel by remember(settings.customImageModelId) { mutableStateOf(settings.customImageModelId) }
                 StudioCard {
                     Text("Image Generation Provider", style = MaterialTheme.typography.titleMedium)
-                    ImageProviderOption.entries.forEach { option ->
+                    ImageProviderOption.entries
+                        .filter { it != ImageProviderOption.MOCK_IMAGE }
+                        .forEach { option ->
                         FilterChip(
                             selected = settings.selectedImageProvider == option,
                             onClick = { viewModel.setSelectedImageProvider(option) },
@@ -217,40 +219,6 @@ fun SettingsScreen(
                         StudioOutlinedButton(
                             text = "Custom Image Config သိမ်းမည်",
                             onClick = { viewModel.setCustomImageConfig(customUrl, customModel) }
-                        )
-                    }
-                }
-            }
-
-            // Backend Proxy Placeholder Config
-            item {
-                var proxyUrl by remember(settings.backendProxyBaseUrl) { mutableStateOf(settings.backendProxyBaseUrl) }
-                StudioCard {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("Backend Proxy (Production)", style = MaterialTheme.typography.titleMedium)
-                            Text("Public APK ဖြန့်ဝေရာတွင် Server-side Proxy ဖြင့် Key များကို ကာကွယ်နိုင်ရန်", style = MaterialTheme.typography.bodyMedium)
-                        }
-                        Switch(
-                            checked = settings.backendProxyEnabled,
-                            onCheckedChange = { viewModel.setBackendProxy(it, proxyUrl) }
-                        )
-                    }
-                    if (settings.backendProxyEnabled) {
-                        OutlinedTextField(
-                            value = proxyUrl,
-                            onValueChange = { proxyUrl = it },
-                            label = { Text("Proxy HTTPS Base URL") },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                        StudioOutlinedButton(
-                            text = "Proxy URL သိမ်းမည်",
-                            onClick = { viewModel.setBackendProxy(true, proxyUrl) }
                         )
                     }
                 }
